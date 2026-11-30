@@ -4,6 +4,10 @@ A local observability lab for a checkout system. Follow requests across gateway,
 
 The services, database and console run together with Docker Compose. Open the console at [localhost:3000](http://localhost:3000) after starting the stack.
 
+![TraceMind incident analysis and service map](assets/preview.png)
+
+*Console preview with example data.*
+
 ## What it does
 
 Explore the service map, filter traces by service or errors, and open a trace to inspect its spans and timing. Charts show request rate, error ratio and latency percentiles.
