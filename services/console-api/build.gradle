@@ -1,0 +1,18 @@
+// Read-only backend for the console: validates parameters, queries Jaeger/Prometheus with fixed templates and
+// returns normalized JSON. It is deliberately not instrumented, so console traffic never shows up in the topology.
+plugins {
+    id 'org.springframework.boot'
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-restclient'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+bootJar {
+    archiveFileName = 'console-api.jar'
+}

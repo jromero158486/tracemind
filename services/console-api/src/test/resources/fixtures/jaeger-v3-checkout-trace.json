@@ -1,0 +1,754 @@
+{
+ "result": {
+  "resourceSpans": [
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "checkout"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "dd2a98e1e8cbc86d7dd2904d1eefd870",
+        "spanId": "6370c2f681ffa567",
+        "parentSpanId": "b288420277803fd1",
+        "flags": 771,
+        "name": "http post /api/orders",
+        "kind": 2,
+        "startTimeUnixNano": "1793623025391698263",
+        "endTimeUnixNano": "1793623025695216052",
+        "attributes": [
+         {
+          "key": "app.request_id",
+          "value": {
+           "stringValue": "demo-m1-20261102-checkout"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "none"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "/api/orders"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "POST"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "SUCCESS"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "201"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/orders"
+          }
+         }
+        ],
+        "status": {}
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "checkout"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "dd2a98e1e8cbc86d7dd2904d1eefd870",
+        "spanId": "ba2e3c90a529fe97",
+        "parentSpanId": "6370c2f681ffa567",
+        "flags": 259,
+        "name": "http post",
+        "kind": 3,
+        "startTimeUnixNano": "1793623025591207203",
+        "endTimeUnixNano": "1793623025689982893",
+        "attributes": [
+         {
+          "key": "client.name",
+          "value": {
+           "stringValue": "catalog"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "none"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "http://catalog:8081/api/products/LAMP-001/reservations"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "POST"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "SUCCESS"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "200"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/products/{sku}/reservations"
+          }
+         }
+        ],
+        "status": {}
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "checkout"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "dd2a98e1e8cbc86d7dd2904d1eefd870",
+        "spanId": "c45b511327808511",
+        "parentSpanId": "6370c2f681ffa567",
+        "flags": 259,
+        "name": "http get",
+        "kind": 3,
+        "startTimeUnixNano": "1793623025474926499",
+        "endTimeUnixNano": "1793623025589739416",
+        "attributes": [
+         {
+          "key": "client.name",
+          "value": {
+           "stringValue": "catalog"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "none"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "http://catalog:8081/api/products/LAMP-001"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "GET"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "SUCCESS"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "200"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/products/{sku}"
+          }
+         }
+        ],
+        "status": {}
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "catalog"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "dd2a98e1e8cbc86d7dd2904d1eefd870",
+        "spanId": "6dbbd27569987e4e",
+        "parentSpanId": "ba2e3c90a529fe97",
+        "flags": 771,
+        "name": "http post /api/products/{sku}/reservations",
+        "kind": 2,
+        "startTimeUnixNano": "1793623025599619671",
+        "endTimeUnixNano": "1793623025686593483",
+        "attributes": [
+         {
+          "key": "app.request_id",
+          "value": {
+           "stringValue": "demo-m1-20261102-checkout"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "none"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "/api/products/LAMP-001/reservations"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "POST"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "SUCCESS"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "200"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/products/{sku}/reservations"
+          }
+         }
+        ],
+        "status": {}
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "catalog"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "dd2a98e1e8cbc86d7dd2904d1eefd870",
+        "spanId": "b63977b8a086bd89",
+        "parentSpanId": "c45b511327808511",
+        "flags": 771,
+        "name": "http get /api/products/{sku}",
+        "kind": 2,
+        "startTimeUnixNano": "1793623025523727077",
+        "endTimeUnixNano": "1793623025569158117",
+        "attributes": [
+         {
+          "key": "app.request_id",
+          "value": {
+           "stringValue": "demo-m1-20261102-checkout"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "none"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "/api/products/LAMP-001"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "GET"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "SUCCESS"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "200"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/products/{sku}"
+          }
+         }
+        ],
+        "status": {}
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "gateway"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "dd2a98e1e8cbc86d7dd2904d1eefd870",
+        "spanId": "b288420277803fd1",
+        "parentSpanId": "ca1d42c6df3ae41c",
+        "flags": 259,
+        "name": "http post",
+        "kind": 3,
+        "startTimeUnixNano": "1793623025318798720",
+        "endTimeUnixNano": "1793623025726999415",
+        "attributes": [
+         {
+          "key": "client.name",
+          "value": {
+           "stringValue": "checkout"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "none"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "http://checkout:8082/api/orders"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "POST"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "SUCCESS"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "201"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/orders"
+          }
+         }
+        ],
+        "status": {}
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "gateway"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "dd2a98e1e8cbc86d7dd2904d1eefd870",
+        "spanId": "ca1d42c6df3ae41c",
+        "flags": 259,
+        "name": "http post /api/checkout",
+        "kind": 2,
+        "startTimeUnixNano": "1793623025144877513",
+        "endTimeUnixNano": "1793623025733393443",
+        "attributes": [
+         {
+          "key": "app.request_id",
+          "value": {
+           "stringValue": "demo-m1-20261102-checkout"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "none"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "/api/checkout"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "POST"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "SUCCESS"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "201"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/checkout"
+          }
+         }
+        ],
+        "status": {}
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

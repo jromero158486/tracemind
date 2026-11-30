@@ -1,0 +1,30 @@
+# Build
+.gradle/
+build/
+out/
+*.class
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated run artifacts
+artifacts/
+runs/
+
+# Node
+node_modules/
+dist/
+playwright-report/
+test-results/
+test-results-demo/

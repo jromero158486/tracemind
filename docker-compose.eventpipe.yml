@@ -1,0 +1,32 @@
+# Optional overlay: eventpipe receives the services' server errors (with trace IDs). Needs a checkout of the private
+# jromero158486/eventpipe repo, by default next to this one:
+#   EVENTPIPE_SRC=../eventpipe docker compose -f docker-compose.yml -f docker-compose.eventpipe.yml up --build --wait
+# UI: http://127.0.0.1:8000/ui/ (project 1, key tracemind-local). Local use only; ports bind to 127.0.0.1.
+x-eventpipe-client: &eventpipe-client
+  environment:
+    TRACEMIND_EVENTPIPE_DSN: http://tracemind-local@eventpipe:8000/1
+  depends_on:
+    eventpipe:
+      condition: service_healthy
+
+services:
+  eventpipe:
+    build:
+      context: deploy/eventpipe
+      additional_contexts:
+        eventpipe-src: ${EVENTPIPE_SRC:-../eventpipe}
+    image: tracemind/eventpipe:local
+    restart: unless-stopped
+    environment:
+      EVENTPIPE_PROJECTS: "1=tracemind-local"
+      EVENTPIPE_DB: /data/eventpipe.sqlite3
+    ports: ["127.0.0.1:${EVENTPIPE_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  gateway: *eventpipe-client
+  checkout: *eventpipe-client
+  catalog: *eventpipe-client

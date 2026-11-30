@@ -1,0 +1,19 @@
+pluginManagement {
+    repositories {
+        // The mirror avoids Maven Central rate limits on shared CI IPs.
+        maven { url = uri(providers.gradleProperty('tracemind.mavenMirror').getOrElse('https://maven-central.storage-download.googleapis.com/maven2/')) }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        maven { url = uri(providers.gradleProperty('tracemind.mavenMirror').getOrElse('https://maven-central.storage-download.googleapis.com/maven2/')) }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'tracemind-observability-lab'
+
+include 'services:common', 'services:eventpipe-client', 'services:gateway', 'services:catalog', 'services:checkout', 'services:console-api', 'integration-tests'

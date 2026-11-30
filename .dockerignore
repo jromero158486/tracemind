@@ -1,0 +1,9 @@
+**/build/
+**/.gradle/
+.git/
+**/node_modules/
+artifacts/
+runs/
+.env
+**/dist/
+eventpipe-src/

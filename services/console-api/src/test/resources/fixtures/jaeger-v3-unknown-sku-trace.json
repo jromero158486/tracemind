@@ -1,0 +1,598 @@
+{
+ "result": {
+  "resourceSpans": [
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "checkout"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "c538ff1792f2e99a396d4600411a5111",
+        "spanId": "3799d24657707dc2",
+        "parentSpanId": "16f23df7b0bc46a8",
+        "flags": 771,
+        "name": "http post /api/orders",
+        "kind": 2,
+        "startTimeUnixNano": "1793623183966394658",
+        "endTimeUnixNano": "1793623184000055891",
+        "attributes": [
+         {
+          "key": "app.request_id",
+          "value": {
+           "stringValue": "demo-m1-20261102-unknown"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "none"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "/api/orders"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "POST"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "CLIENT_ERROR"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "404"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/orders"
+          }
+         }
+        ],
+        "status": {}
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "checkout"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "c538ff1792f2e99a396d4600411a5111",
+        "spanId": "623241d3912fcc43",
+        "parentSpanId": "3799d24657707dc2",
+        "flags": 259,
+        "name": "http get",
+        "kind": 3,
+        "startTimeUnixNano": "1793623183968231209",
+        "endTimeUnixNano": "1793623183989909495",
+        "attributes": [
+         {
+          "key": "client.name",
+          "value": {
+           "stringValue": "catalog"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "NotFound"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "http://catalog:8081/api/products/NOPE-999"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "GET"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "CLIENT_ERROR"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "404"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/products/{sku}"
+          }
+         }
+        ],
+        "events": [
+         {
+          "timeUnixNano": "1793623183988708718",
+          "name": "exception",
+          "attributes": [
+           {
+            "key": "exception.message",
+            "value": {
+             "stringValue": "404 Not Found: \"{\"detail\":\"Unknown product\",\"instance\":\"/api/products/NOPE-999\",\"status\":404,\"title\":\"Not Found\"}\""
+            }
+           },
+           {
+            "key": "exception.stacktrace",
+            "value": {
+             "stringValue": "org.springframework.web.client.HttpClientErrorException$NotFound: 404 Not Found: \"{\"detail\":\"Unknown product\",\"instance\":\"/api/products/NOPE-999\",\"status\":404,\"title\":\"Not Found\"}\"\n\tat org.springframework.web.client.HttpClientErrorException.create(HttpClientErrorException.java:115)\n\tat org.springframework.web.client.StatusHandler.createException(StatusHandler.java:132)\n\tat org.springframework.web.client.StatusHandler.lambda$createDefaultStatusHandler$1(StatusHandler.java:107)\n\tat org.springframework.web.client.StatusHandler.handle(StatusHandler.java:75)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.applyStatusHandlers(DefaultRestClient.java:943)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.lambda$readBody$0(DefaultRestClient.java:932)\n\tat org.springframework.web.client.DefaultRestClient.readWithMessageConverters(DefaultRestClient.java:224)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.readBody(DefaultRestClient.java:931)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.lambda$body$0(DefaultRestClient.java:833)\n\tat org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:617)\n\tat org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572)\n\tat org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:747)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:924)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.body(DefaultRestClient.java:833)\n\tat dev.tracemind.checkout.CatalogClient.product(CatalogClient.java:26)\n\tat dev.tracemind.checkout.OrderController.place(OrderController.java:53)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903)\n\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)\n\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat dev.tracemind.common.RequestIdFilter.doFilterInternal(RequestIdFilter.java:49)\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n"
+            }
+           },
+           {
+            "key": "exception.type",
+            "value": {
+             "stringValue": "org.springframework.web.client.HttpClientErrorException.NotFound"
+            }
+           }
+          ]
+         }
+        ],
+        "status": {
+         "message": "404 Not Found: \"{\"detail\":\"Unknown product\",\"instance\":\"/api/products/NOPE-999\",\"status\":404,\"title\":\"Not Found\"}\"",
+         "code": 2
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "catalog"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "c538ff1792f2e99a396d4600411a5111",
+        "spanId": "5950939a5b64d638",
+        "parentSpanId": "623241d3912fcc43",
+        "flags": 771,
+        "name": "http get /api/products/{sku}",
+        "kind": 2,
+        "startTimeUnixNano": "1793623183971780313",
+        "endTimeUnixNano": "1793623183981906057",
+        "attributes": [
+         {
+          "key": "app.request_id",
+          "value": {
+           "stringValue": "demo-m1-20261102-unknown"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "none"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "/api/products/NOPE-999"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "GET"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "CLIENT_ERROR"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "404"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/products/{sku}"
+          }
+         }
+        ],
+        "status": {}
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "gateway"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "c538ff1792f2e99a396d4600411a5111",
+        "spanId": "16f23df7b0bc46a8",
+        "parentSpanId": "08760668d38dfad6",
+        "flags": 259,
+        "name": "http post",
+        "kind": 3,
+        "startTimeUnixNano": "1793623183962744836",
+        "endTimeUnixNano": "1793623184007366947",
+        "attributes": [
+         {
+          "key": "client.name",
+          "value": {
+           "stringValue": "checkout"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "NotFound"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "http://checkout:8082/api/orders"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "POST"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "CLIENT_ERROR"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "404"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/orders"
+          }
+         }
+        ],
+        "events": [
+         {
+          "timeUnixNano": "1793623184006200912",
+          "name": "exception",
+          "attributes": [
+           {
+            "key": "exception.message",
+            "value": {
+             "stringValue": "404 Not Found: \"{\"detail\":\"Downstream rejected the request (404)\",\"instance\":\"/api/orders\",\"status\":404,\"title\":\"Not Found\"}\""
+            }
+           },
+           {
+            "key": "exception.stacktrace",
+            "value": {
+             "stringValue": "org.springframework.web.client.HttpClientErrorException$NotFound: 404 Not Found: \"{\"detail\":\"Downstream rejected the request (404)\",\"instance\":\"/api/orders\",\"status\":404,\"title\":\"Not Found\"}\"\n\tat org.springframework.web.client.HttpClientErrorException.create(HttpClientErrorException.java:115)\n\tat org.springframework.web.client.StatusHandler.createException(StatusHandler.java:132)\n\tat org.springframework.web.client.StatusHandler.lambda$createDefaultStatusHandler$1(StatusHandler.java:107)\n\tat org.springframework.web.client.StatusHandler.handle(StatusHandler.java:75)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.applyStatusHandlers(DefaultRestClient.java:943)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.lambda$readBody$0(DefaultRestClient.java:932)\n\tat org.springframework.web.client.DefaultRestClient.readWithMessageConverters(DefaultRestClient.java:224)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.readBody(DefaultRestClient.java:931)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.lambda$body$1(DefaultRestClient.java:847)\n\tat org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:617)\n\tat org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572)\n\tat org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:747)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:924)\n\tat org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.body(DefaultRestClient.java:847)\n\tat dev.tracemind.gateway.DownstreamClients.placeOrder(DownstreamClients.java:43)\n\tat dev.tracemind.gateway.GatewayController.checkout(GatewayController.java:48)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)\n\tat org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)\n\tat org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)\n\tat org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)\n\tat org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)\n\tat org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)\n\tat org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)\n\tat org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)\n\tat org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903)\n\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)\n\tat org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)\n\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat dev.tracemind.common.RequestIdFilter.doFilterInternal(RequestIdFilter.java:49)\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)\n\tat org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)\n\tat org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)\n\tat org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)\n\tat org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)\n\tat org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)\n\tat org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)\n\tat org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)\n\tat org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)\n\tat org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)\n\tat org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)\n\tat org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)\n\tat org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)\n\tat org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)\n\tat org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)\n\tat org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)\n\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n"
+            }
+           },
+           {
+            "key": "exception.type",
+            "value": {
+             "stringValue": "org.springframework.web.client.HttpClientErrorException.NotFound"
+            }
+           }
+          ]
+         }
+        ],
+        "status": {
+         "message": "404 Not Found: \"{\"detail\":\"Downstream rejected the request (404)\",\"instance\":\"/api/orders\",\"status\":404,\"title\":\"Not Found\"}\"",
+         "code": 2
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "deployment.environment.name",
+       "value": {
+        "stringValue": "local-compose"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "gateway"
+       }
+      },
+      {
+       "key": "service.namespace",
+       "value": {
+        "stringValue": "tracemind"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "java"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.62.0"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "org.springframework.boot",
+       "version": "4.1.2"
+      },
+      "spans": [
+       {
+        "traceId": "c538ff1792f2e99a396d4600411a5111",
+        "spanId": "08760668d38dfad6",
+        "flags": 259,
+        "name": "http post /api/checkout",
+        "kind": 2,
+        "startTimeUnixNano": "1793623183960964761",
+        "endTimeUnixNano": "1793623184014160684",
+        "attributes": [
+         {
+          "key": "app.request_id",
+          "value": {
+           "stringValue": "demo-m1-20261102-unknown"
+          }
+         },
+         {
+          "key": "exception",
+          "value": {
+           "stringValue": "none"
+          }
+         },
+         {
+          "key": "http.url",
+          "value": {
+           "stringValue": "/api/checkout"
+          }
+         },
+         {
+          "key": "method",
+          "value": {
+           "stringValue": "POST"
+          }
+         },
+         {
+          "key": "outcome",
+          "value": {
+           "stringValue": "CLIENT_ERROR"
+          }
+         },
+         {
+          "key": "status",
+          "value": {
+           "stringValue": "404"
+          }
+         },
+         {
+          "key": "uri",
+          "value": {
+           "stringValue": "/api/checkout"
+          }
+         }
+        ],
+        "status": {}
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

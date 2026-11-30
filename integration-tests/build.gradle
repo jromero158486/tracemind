@@ -1,0 +1,39 @@
+// End-to-end tests: the real boot jars run as separate JVM processes and export through the repo's collector config
+// (Testcontainers) into Jaeger, whose query API is then used to verify cross-service span links.
+dependencies {
+    testImplementation 'org.testcontainers:testcontainers'
+    testImplementation 'org.testcontainers:testcontainers-postgresql'
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.assertj:assertj-core'
+    testImplementation 'org.awaitility:awaitility'
+    testImplementation 'org.postgresql:postgresql'
+    testImplementation 'tools.jackson.core:jackson-databind'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'org.slf4j:slf4j-simple'
+}
+
+def serviceJars = ['gateway', 'catalog', 'checkout'].collectEntries { name ->
+    [(name): project(":services:${name}").layout.buildDirectory.file("libs/${name}.jar")]
+}
+
+tasks.named('test') {
+    enabled = false
+}
+
+tasks.register('integrationTest', Test) {
+    description = 'Runs the Docker-backed end-to-end trace tests (needs a Docker daemon).'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    dependsOn ':services:gateway:bootJar', ':services:catalog:bootJar', ':services:checkout:bootJar'
+    serviceJars.each { name, jar -> inputs.file(jar).withPropertyName("${name}Jar") }
+    inputs.file(rootProject.file('deploy/otel-collector/config.yaml')).withPropertyName('collectorConfig')
+    inputs.dir(rootProject.file('sql/analysis')).withPropertyName('analysisSql')
+    doFirst {
+        serviceJars.each { name, jar -> systemProperty "tracemind.jar.${name}", jar.get().asFile.absolutePath }
+        systemProperty 'tracemind.collectorConfig', rootProject.file('deploy/otel-collector/config.yaml').absolutePath
+        systemProperty 'tracemind.sqlDir', rootProject.file('sql/analysis').absolutePath
+        systemProperty 'tracemind.logDir', layout.buildDirectory.dir('it-logs').get().asFile.absolutePath
+    }
+    outputs.upToDateWhen { false }
+}

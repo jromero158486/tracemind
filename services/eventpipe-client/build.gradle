@@ -1,0 +1,12 @@
+plugins {
+    id 'java-library'
+}
+
+// Minimal Java client for eventpipe (jromero158486/eventpipe): same DSN, auth header and event JSON as its Python SDK.
+dependencies {
+    implementation 'tools.jackson.core:jackson-databind'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.awaitility:awaitility'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: services
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['gateway:8080', 'catalog:8081', 'checkout:8082']
+  - job_name: otel-collector-spanmetrics
+    static_configs:
+      - targets: ['otel-collector:8889']

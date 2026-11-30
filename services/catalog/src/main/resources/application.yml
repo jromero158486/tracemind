@@ -1,0 +1,77 @@
+spring:
+  application:
+    name: catalog
+  threads:
+    virtual:
+      enabled: false
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tracemind}
+    username: ${DATABASE_USER:tracemind}
+    password: ${DATABASE_PASSWORD:tracemind}
+    hikari:
+      # Deliberately small so the pool-exhaustion scenario is reachable with a laptop-sized load.
+      maximum-pool-size: ${DATABASE_POOL_SIZE:5}
+      connection-timeout: ${DATABASE_CONNECTION_TIMEOUT_MS:1000}
+  flyway:
+    placeholders:
+      initial_stock: ${CATALOG_INITIAL_STOCK:100000}
+      sales_history_rows: ${CATALOG_SALES_HISTORY_ROWS:400000}
+  http:
+    clients:
+      connect-timeout: ${HTTP_CLIENT_CONNECT_TIMEOUT:1s}
+      read-timeout: ${HTTP_CLIENT_READ_TIMEOUT:3s}
+
+server:
+  port: ${PORT:8081}
+  shutdown: graceful
+
+tracemind:
+  downstream:
+    catalog-url: ${CATALOG_URL:http://localhost:8081}
+    checkout-url: ${CHECKOUT_URL:http://localhost:8082}
+  faults:
+    enabled: ${TRACEMIND_FAULTS_ENABLED:false}
+    timeout-delay: ${FAULT_TIMEOUT_DELAY:3500ms}
+    pool-hold: ${FAULT_POOL_HOLD:400ms}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLING_PROBABILITY:1.0}
+    export:
+      enabled: ${TRACING_EXPORT_ENABLED:true}
+  opentelemetry:
+    resource-attributes:
+      deployment.environment.name: ${DEPLOYMENT_ENVIRONMENT:local}
+      service.namespace: tracemind
+    tracing:
+      export:
+        schedule-delay: ${TRACING_EXPORT_SCHEDULE_DELAY:2s}
+        otlp:
+          endpoint: ${OTLP_TRACES_ENDPOINT:http://localhost:4318/v1/traces}
+  otlp:
+    metrics:
+      export:
+        enabled: false
+  logging:
+    export:
+      otlp:
+        enabled: false
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        http.client.requests: true
+
+logging:
+  pattern:
+    correlation: "[${spring.application.name:},%X{traceId:-},%X{spanId:-},%X{request_id:-}] "
+  include-application-name: false
