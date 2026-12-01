@@ -1,20 +1,10 @@
+import { ApiError } from './errors';
+import { DEMO_MODE } from './mode';
+export { ApiError } from './errors';
+
 import type { IncidentAnalysis, IncidentList, Metrics, Status, Topology, TraceDetail, TraceList } from './types';
 
 const TIMEOUT_MS = 15_000;
-
-export class ApiError extends Error {
-  readonly status: number;
-  readonly code: string;
-  readonly upstream: string | undefined;
-
-  constructor(status: number, code: string, message: string, upstream?: string) {
-    super(message);
-    this.name = 'ApiError';
-    this.status = status;
-    this.code = code;
-    this.upstream = upstream;
-  }
-}
 
 type Params = Record<string, string | number | boolean | undefined>;
 
@@ -56,7 +46,7 @@ export interface RangeQuery {
   end: number;
 }
 
-export const api = {
+const liveApi = {
   status: (signal: AbortSignal) => getJson<Status>('/api/v1/status', {}, signal),
   services: (signal: AbortSignal) => getJson<{ services: string[] }>('/api/v1/services', {}, signal),
   topology: (range: RangeQuery, signal: AbortSignal) =>
@@ -76,3 +66,6 @@ export const api = {
   trace: (traceId: string, signal: AbortSignal) =>
     getJson<TraceDetail>(`/api/v1/traces/${encodeURIComponent(traceId)}`, {}, signal),
 };
+
+export type ConsoleApi = typeof liveApi;
+export const api: ConsoleApi = DEMO_MODE ? (await import('./demo')).demoApi : liveApi;

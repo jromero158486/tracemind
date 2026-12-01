@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
+import { DEMO_MODE, DEMO_NOW } from '../api/mode';
 import { serviceColor } from '../lib/colors';
 import { PRESETS, fromLocalInput, resolveRange, toLocalInput, validateRange, type PresetId } from '../lib/time';
 import { useDashboard } from '../state/dashboard';
@@ -12,7 +13,7 @@ export function Toolbar({ onRefresh }: { onRefresh: () => void }) {
 
   const onSelect = (next: string) => {
     if (next === 'custom') {
-      const r = resolveRange(d.selection, Date.now());
+      const r = resolveRange(d.selection, DEMO_MODE ? DEMO_NOW : Date.now());
       setCustom({ start: toLocalInput(r.start), end: toLocalInput(r.end) });
       setRangeError(null);
       return;
@@ -27,7 +28,7 @@ export function Toolbar({ onRefresh }: { onRefresh: () => void }) {
     if (!custom) return;
     const start = fromLocalInput(custom.start);
     const end = fromLocalInput(custom.end);
-    const problem = validateRange(start, end, Date.now());
+    const problem = validateRange(start, end, DEMO_MODE ? DEMO_NOW : Date.now());
     setRangeError(problem);
     if (!problem) {
       d.setSelection({ kind: 'absolute', start, end });
@@ -76,7 +77,7 @@ export function Toolbar({ onRefresh }: { onRefresh: () => void }) {
           ) : null}
         </form>
       ) : null}
-      <div className="control">
+      {DEMO_MODE ? null : <div className="control">
         <label className="checkbox">
           <input
             type="checkbox"
@@ -86,9 +87,9 @@ export function Toolbar({ onRefresh }: { onRefresh: () => void }) {
           />
           Auto-refresh every 10 s
         </label>
-      </div>
+      </div>}
       <button type="button" onClick={onRefresh}>
-        Refresh now
+        {DEMO_MODE ? 'Refresh view' : 'Refresh now'}
       </button>
       <ServiceFilter />
     </div>

@@ -2,11 +2,11 @@
 
 A local observability lab for a checkout system. Follow requests across gateway, checkout and catalog services, inspect their traces, and compare latency and errors before, during and after an injected fault.
 
-The services, database and console run together with Docker Compose. Open the console at [localhost:3000](http://localhost:3000) after starting the stack.
+Try the [interactive demo](https://jromero158486.github.io/tracemind/) in your browser. It uses example data for all five scenarios and needs no backend. The live services, database and console run locally with Docker Compose.
 
 ![TraceMind incident analysis and service map](assets/preview.png)
 
-*Console preview with example data.*
+*Interactive demo with example data.*
 
 ## What it does
 

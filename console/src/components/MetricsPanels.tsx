@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Metrics } from '../api/types';
+import { DEMO_MODE } from '../api/mode';
 import { QUANTILE_DASH, serviceColor } from '../lib/colors';
 import { formatMs, formatPercent, formatRate } from '../lib/format';
 import { useDashboard } from '../state/dashboard';
@@ -82,7 +83,7 @@ export function QueryDetails({ metrics }: { metrics: Metrics }) {
   return (
     <div className="query-details">
       <button type="button" className="link-button" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        {open ? 'Hide' : 'Show'} PromQL ({metrics.stepSeconds} s step, {metrics.rateWindow} rate window)
+        {open ? 'Hide' : 'Show'} {DEMO_MODE ? 'data details' : `PromQL (${metrics.stepSeconds} s step, ${metrics.rateWindow} rate window)`}
       </button>
       {open ? (
         <dl>

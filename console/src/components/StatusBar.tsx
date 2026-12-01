@@ -1,9 +1,11 @@
 import type { Polled } from '../hooks/usePolled';
 import type { Status } from '../api/types';
+import { DEMO_MODE } from '../api/mode';
 import { formatClock } from '../lib/format';
 import { errorText } from './Panel';
 
 export function StatusBar({ status }: { status: Polled<Status> }) {
+  if (DEMO_MODE) return <div className="status-bar" role="status">Example data · no live backend</div>;
   const s = status.data;
   const targets = s ? Object.values(s.scrapeTargets) : [];
   const up = targets.filter((t) => t === 'up').length;

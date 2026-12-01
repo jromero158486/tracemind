@@ -52,6 +52,7 @@ code { font-family: var(--font-family); font-size: 0.9em; }
 .skip-link:focus { left: 1rem; top: 1rem; background: var(--raised); padding: 0.5rem; z-index: 30; }
 
 /* Top bar */
+.demo-banner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; padding: 0.45rem 1.25rem; background: var(--warn-bg); color: var(--warn); font-size: 0.85rem; }
 .topbar { position: sticky; top: 0; z-index: 20; background: rgba(22, 22, 22, 0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
 .app-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 0.55rem 1.25rem; }
 .brand { display: flex; align-items: baseline; gap: 0.5rem; }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api } from './api/client';
+import { DEMO_MODE, DEMO_NOW } from './api/mode';
 import type { IncidentList, Metrics, Status, Topology, TraceList } from './api/types';
 import { IncidentView } from './components/IncidentPanel';
 import { LatencyCharts, QueryDetails, TrafficCharts } from './components/MetricsPanels';
@@ -32,7 +33,7 @@ function traceFromHash(): string | null {
 
 export function App() {
   const [selection, setSelection] = useState<TimeSelection>({ kind: 'relative', preset: '15m' });
-  const [live, setLive] = useState(true);
+  const [live, setLive] = useState(!DEMO_MODE);
   const [selected, setSelected] = useState<string[]>([]);
   const [highlight, setHighlight] = useState<string | null>(null);
   const [hoverTime, setHoverTime] = useState<number | null>(null);
@@ -40,12 +41,12 @@ export function App() {
   const [openTraceId, setOpenTraceId] = useState<string | null>(traceFromHash);
   const [errorsOnly, setErrorsOnly] = useState(false);
   const [sort, setSort] = useState<'recent' | 'slowest'>('recent');
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(() => DEMO_MODE ? DEMO_NOW : Date.now());
 
   const refreshIntervalMs = live && selection.kind === 'relative' ? REFRESH_MS : null;
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 5000);
+    const timer = DEMO_MODE ? undefined : window.setInterval(() => setNow(Date.now()), 5000);
     const onHash = () => setOpenTraceId(traceFromHash());
     window.addEventListener('hashchange', onHash);
     return () => {
@@ -54,13 +55,13 @@ export function App() {
     };
   }, []);
 
-  const status = usePolled<Status>('status', api.status, REFRESH_MS);
-  const servicesRes = usePolled<{ services: string[] }>(`services-${refreshToken}`, api.services, 60_000);
+  const status = usePolled<Status>('status', api.status, DEMO_MODE ? null : REFRESH_MS);
+  const servicesRes = usePolled<{ services: string[] }>(`services-${refreshToken}`, api.services, DEMO_MODE ? null : 60_000);
   const services = useMemo(() => servicesRes.data?.services ?? [], [servicesRes.data]);
 
   const filterKey = selected.join(',');
   const key = `${selectionKey(selection)}|${filterKey}|${refreshToken}`;
-  const range = useCallback(() => resolveRange(selection, Date.now()), [selection]);
+  const range = useCallback(() => resolveRange(selection, DEMO_MODE ? DEMO_NOW : Date.now()), [selection]);
 
   const topology = usePolled<Topology>(`topo|${key}`, useCallback((s) => api.topology(range(), s), [range]), refreshIntervalMs);
   const metrics = usePolled<Metrics>(
@@ -137,6 +138,12 @@ export function App() {
         Skip to traces
       </a>
       <div className="topbar">
+        {DEMO_MODE ? (
+          <div className="demo-banner">
+            <strong>Interactive demo · example data</strong>
+            <a href="https://github.com/jromero158486/tracemind#run-locally">Run the live lab with Docker</a>
+          </div>
+        ) : null}
         <header className="app-header">
           <div className="brand">
             <h1>
@@ -173,7 +180,7 @@ export function App() {
           error={incidents.error}
           loading={incidents.loading}
           isEmpty={(l) => l.episodes.length === 0}
-          empty={
+          empty={DEMO_MODE ? 'No example incidents in this range. Choose Last 15 minutes to see all five scenarios.' :
             <>
               No fault scenario was switched on in this range. Run one: <code>scripts/k6.sh incident timeout</code>
             </>
@@ -191,7 +198,7 @@ export function App() {
           error={topology.error}
           loading={topology.loading}
           isEmpty={(t) => t.nodes.length === 0}
-          empty="No traces in this time range. Send a request through the gateway (see the demo script) or widen the range."
+          empty={DEMO_MODE ? 'No example traces in this time range. Widen the range.' : 'No traces in this time range. Send a request through the gateway (see the demo script) or widen the range.'}
           stale={staleFor(topology)}
           onRetry={topology.refresh}
         >

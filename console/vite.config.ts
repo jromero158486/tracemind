@@ -2,7 +2,8 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 // Dev server proxies /api to the console-api (bootRun or compose publishes it on 127.0.0.1:8090).
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'demo' ? '/tracemind/' : '/',
   plugins: [react()],
   server: {
     host: '127.0.0.1',
@@ -16,4 +17,4 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}'],
     restoreMocks: true,
   },
-});
+}));
